@@ -1,0 +1,88 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.107'
+}
+
+group = 'net.jelly'
+version = '1.2.0-size3x'
+
+base {
+    archivesName = 'sandworm_mod'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+def originalModJar = file('sandworm_mod-1.2.0.jar')
+
+if (!originalModJar.exists()) {
+    throw new GradleException("Missing sandworm_mod-1.2.0.jar. Keep the original mod JAR in the repository root; it supplies the original assets and metadata.")
+}
+
+dependencies {
+    implementation files(
+        'aaa_particles-neoforge-1.21.1-2.2.3.jar',
+        'architectury-13.0.12-neoforge.jar',
+        'geckolib-neoforge-1.21.1-4.9.6.jar',
+        'lodestone-1.21.1-1.8.2.jar'
+    )
+}
+
+neoForge {
+    version = '21.1.269'
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        sandworm_mod {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// The CFR-decompiled Java sources live in decompiled/sandworm_mod.
+// Reuse the original JAR's non-class files so models, textures, sounds,
+// particles, tags, and NeoForge metadata remain byte-for-byte unchanged.
+sourceSets {
+    main {
+        java.srcDirs = ['decompiled/sandworm_mod']
+        resources.srcDir(layout.buildDirectory.dir('generated/originalResources'))
+    }
+}
+
+tasks.register('extractOriginalResources', Sync) {
+    from(zipTree(originalModJar)) {
+        exclude '**/*.class'
+        exclude 'META-INF/jarjar/**'
+        exclude 'META-INF/*.SF'
+        exclude 'META-INF/*.RSA'
+        exclude 'META-INF/*.DSA'
+    }
+    into layout.buildDirectory.dir('generated/originalResources')
+}
+
+tasks.named('processResources') {
+    dependsOn tasks.named('extractOriginalResources')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.named('jar') {
+    manifest {
+        attributes([
+            'Implementation-Title': 'Sandworm Mod',
+            'Implementation-Version': project.version
+        ])
+    }
+}
