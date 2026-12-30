@@ -26,8 +26,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModEntities {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create((Registry)BuiltInRegistries.ENTITY_TYPE, (String)"sandworm_mod");
-    public static final DeferredHolder<EntityType<?>, EntityType<WormSegment>> WORM_SEGMENT = ENTITY_TYPES.register("worm_segment", () -> EntityType.Builder.of(WormSegment::new, (MobCategory)MobCategory.MISC).sized(7.5f, 7.5f).clientTrackingRange(400).build("worm_segment"));
-    public static final DeferredHolder<EntityType<?>, EntityType<WormHeadSegment>> WORM_HEAD_SEGMENT = ENTITY_TYPES.register("worm_head_segment", () -> EntityType.Builder.of(WormHeadSegment::new, (MobCategory)MobCategory.MISC).sized(7.5f, 7.5f).clientTrackingRange(400).build("worm_head_segment"));
+    public static final DeferredHolder<EntityType<?>, EntityType<WormSegment>> WORM_SEGMENT = ENTITY_TYPES.register("worm_segment", () -> EntityType.Builder.of(WormSegment::new, (MobCategory)MobCategory.MISC).sized(22.5f, 22.5f).clientTrackingRange(400).build("worm_segment"));
+    public static final DeferredHolder<EntityType<?>, EntityType<WormHeadSegment>> WORM_HEAD_SEGMENT = ENTITY_TYPES.register("worm_head_segment", () -> EntityType.Builder.of(WormHeadSegment::new, (MobCategory)MobCategory.MISC).sized(22.5f, 22.5f).clientTrackingRange(400).build("worm_head_segment"));
     public static final DeferredHolder<EntityType<?>, EntityType<WormChainEntity>> WORM_CHAIN = ENTITY_TYPES.register("worm_chain", () -> EntityType.Builder.of(WormChainEntity::new, (MobCategory)MobCategory.MISC).sized(0.5f, 0.5f).build("worm_chain"));
 
     public static void register(IEventBus eventBus) {
