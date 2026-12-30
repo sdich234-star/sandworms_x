@@ -134,7 +134,7 @@ extends KinematicChainEntity {
 
     private void loadSavedSegments() {
         if (this.segmentCount != 0 && this.segments.isEmpty()) {
-            List nearbyChainSegs = this.level().getEntitiesOfClass(ChainSegment.class, new AABB(this.position().add(200.0, 200.0, 200.0), this.position().add(-200.0, -200.0, -200.0)));
+            List<ChainSegment> nearbyChainSegs = this.level().getEntitiesOfClass(ChainSegment.class, new AABB(this.position().add(200.0, 200.0, 200.0), this.position().add(-200.0, -200.0, -200.0)));
             for (int i = 0; i < this.segmentCount; ++i) {
                 UUID thisUUID = (UUID)this.segmentsUUIDs.get(i);
                 this.segments.add(nearbyChainSegs.stream().filter(obj -> obj.getStringUUID().equals(thisUUID.toString())).findFirst().orElse(null));
@@ -191,7 +191,7 @@ extends KinematicChainEntity {
     }
 
     private void VFXSFXBehavior() {
-        List players = this.level().players();
+        List<Player> players = this.level().players();
         if (this.level().collidesWithSuffocatingBlock(null, this.head.getBoundingBox())) {
             float intensity;
             for (int i = 0; i < players.size(); ++i) {
@@ -214,6 +214,7 @@ extends KinematicChainEntity {
                 }
             }
         }
+        Vec3 particlePos;
         if (!this.breaching && this.predictBreach(this.level(), this.head)) {
             this.breaching = true;
             particlePos = this.head.position().add(this.head.getDirectionVector().scale(8.0));
@@ -328,11 +329,11 @@ extends KinematicChainEntity {
         double deltaZ;
         double deltaX;
         Vec3 headPos = ((ChainSegment)((Object)this.segments.get(this.segmentCount - 1))).position();
-        List nearbyEntities = this.level().getEntitiesOfClass(LivingEntity.class, new AABB(headPos.x + 150.0, headPos.y + 150.0, headPos.z + 150.0, headPos.x - 150.0, headPos.y - 150.0, headPos.z - 150.0));
-        List nearbyPlayers = this.level().getNearbyPlayers(TargetingConditions.forNonCombat(), null, new AABB(headPos.x + 150.0, headPos.y + 150.0, headPos.z + 150.0, headPos.x - 150.0, headPos.y - 150.0, headPos.z - 150.0));
-        Player closestEntity = null;
+        List<LivingEntity> nearbyEntities = this.level().getEntitiesOfClass(LivingEntity.class, new AABB(headPos.x + 150.0, headPos.y + 150.0, headPos.z + 150.0, headPos.x - 150.0, headPos.y - 150.0, headPos.z - 150.0));
+        List<Player> nearbyPlayers = this.level().getNearbyPlayers(TargetingConditions.forNonCombat(), null, new AABB(headPos.x + 150.0, headPos.y + 150.0, headPos.z + 150.0, headPos.x - 150.0, headPos.y - 150.0, headPos.z - 150.0));
+        LivingEntity closestEntity = null;
         double closestDistanceSq = Double.MAX_VALUE;
-        Player farthestTooCloseEntity = null;
+        LivingEntity farthestTooCloseEntity = null;
         double fartestTooCloseDistanceSq = 0.0;
         for (Player entity : nearbyPlayers) {
             if (!BiomeHelper.isDesertBiome((Entity)entity) || this.level().getBrightness(LightLayer.SKY, entity.blockPosition()) <= 0 || entity.isSpectator() || entity.isCreative()) continue;
@@ -353,7 +354,7 @@ extends KinematicChainEntity {
         if (closestEntity == null & farthestTooCloseEntity == null) {
             closestDistanceSq = Double.MAX_VALUE;
             fartestTooCloseDistanceSq = 0.0;
-            for (Player entity : nearbyEntities) {
+            for (LivingEntity entity : nearbyEntities) {
                 if (!BiomeHelper.isDesertBiome((Entity)entity) || this.level().getBrightness(LightLayer.SKY, entity.blockPosition()) <= 0) continue;
                 deltaX = entity.getX() - headPos.x;
                 deltaZ = entity.getZ() - headPos.z;
