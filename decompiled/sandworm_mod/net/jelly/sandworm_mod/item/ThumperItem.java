@@ -49,7 +49,7 @@ implements GeoItem {
     }
 
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        consumer.accept(new IClientItemExtensions(this){
+        consumer.accept(new IClientItemExtensions(){
             private ThumperItemRenderer renderer;
 
             public BlockEntityWithoutLevelRenderer getCustomRenderer() {
