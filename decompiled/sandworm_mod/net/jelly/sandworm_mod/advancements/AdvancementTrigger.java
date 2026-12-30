@@ -23,18 +23,18 @@ import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.server.level.ServerPlayer;
 
 public class AdvancementTrigger
-extends SimpleCriterionTrigger<TriggerInstance> {
-    public Codec<TriggerInstance> codec() {
-        return TriggerInstance.CODEC;
+extends SimpleCriterionTrigger<AdvancementTrigger.TriggerInstance> {
+    public Codec<AdvancementTrigger.TriggerInstance> codec() {
+        return AdvancementTrigger.TriggerInstance.CODEC;
     }
 
     public void trigger(ServerPlayer player) {
         this.trigger(player, instance -> true);
     }
 
-    public record TriggerInstance(Optional<ContextAwarePredicate> player) implements SimpleCriterionTrigger.SimpleInstance
+    public static record TriggerInstance(Optional<ContextAwarePredicate> player) implements SimpleCriterionTrigger.SimpleInstance
     {
-        public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.<TriggerInstance>create(inst -> inst.group(EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(TriggerInstance::player)).apply(inst, TriggerInstance::new));
+        public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.<AdvancementTrigger.TriggerInstance>create(inst -> inst.group(EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(AdvancementTrigger.TriggerInstance::player)).apply(inst, AdvancementTrigger.TriggerInstance::new));
     }
 }
 
