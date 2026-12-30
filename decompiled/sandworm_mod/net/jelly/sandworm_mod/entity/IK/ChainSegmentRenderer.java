@@ -38,7 +38,7 @@ extends EntityRenderer<ChainSegment> {
     }
 
     public void render(ChainSegment pEntity, float pEntityYaw, float pPartialTick, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight) {
-        super.render((Entity)pEntity, pEntityYaw, pPartialTick, pPoseStack, pBuffer, pPackedLight);
+        super.render(pEntity, pEntityYaw, pPartialTick, pPoseStack, pBuffer, pPackedLight);
         VFXBuilders.WorldVFXBuilder builder = VFXBuilders.createWorld();
         builder.setColor(new Color(255, 0, 0));
         pPoseStack.pushPose();
