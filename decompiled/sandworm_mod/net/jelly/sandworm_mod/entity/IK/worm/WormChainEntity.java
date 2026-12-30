@@ -330,12 +330,12 @@ extends KinematicChainEntity {
         double deltaX;
         Vec3 headPos = ((ChainSegment)((Object)this.segments.get(this.segmentCount - 1))).position();
         List<LivingEntity> nearbyEntities = this.level().getEntitiesOfClass(LivingEntity.class, new AABB(headPos.x + 150.0, headPos.y + 150.0, headPos.z + 150.0, headPos.x - 150.0, headPos.y - 150.0, headPos.z - 150.0));
-        List<Player> nearbyPlayers = this.level().getNearbyPlayers(TargetingConditions.forNonCombat(), null, new AABB(headPos.x + 150.0, headPos.y + 150.0, headPos.z + 150.0, headPos.x - 150.0, headPos.y - 150.0, headPos.z - 150.0));
+        List<ServerPlayer> nearbyPlayers = this.level().getNearbyPlayers(TargetingConditions.forNonCombat(), null, new AABB(headPos.x + 150.0, headPos.y + 150.0, headPos.z + 150.0, headPos.x - 150.0, headPos.y - 150.0, headPos.z - 150.0));
         LivingEntity closestEntity = null;
         double closestDistanceSq = Double.MAX_VALUE;
         LivingEntity farthestTooCloseEntity = null;
         double fartestTooCloseDistanceSq = 0.0;
-        for (Player entity : nearbyPlayers) {
+        for (ServerPlayer entity : nearbyPlayers) {
             if (!BiomeHelper.isDesertBiome((Entity)entity) || this.level().getBrightness(LightLayer.SKY, entity.blockPosition()) <= 0 || entity.isSpectator() || entity.isCreative()) continue;
             deltaX = entity.getX() - headPos.x;
             deltaZ = entity.getZ() - headPos.z;
@@ -500,11 +500,11 @@ extends KinematicChainEntity {
         breachEvent.start(this.level());
         breachEvent.setDirty();
         WorldEventHandler.addWorldEvent((Level)this.level(), (WorldEventInstance)breachEvent);
-        List players = this.level().players();
+        List<Player> players = this.level().players();
         players.forEach(player -> {
             float dist = player.distanceTo((Entity)this.head);
-            if (dist <= 100.0f) {
-                PacketDistributor.sendToPlayer((ServerPlayer)((ServerPlayer)player), (CustomPacketPayload)new ScreenshakePayload(b -> b.setDuration(80).placedAt(this.head.position(), 200.0f).setEasing(Easing.CUBIC_OUT).setStrength(0.85f)), (CustomPacketPayload[])new CustomPacketPayload[0]);
+            if (dist <= 100.0f && player instanceof ServerPlayer serverPlayer) {
+                PacketDistributor.sendToPlayer(serverPlayer, (CustomPacketPayload)new ScreenshakePayload(b -> b.setDuration(80).placedAt(this.head.position(), 200.0f).setEasing(Easing.CUBIC_OUT).setStrength(0.85f)), (CustomPacketPayload[])new CustomPacketPayload[0]);
             }
         });
     }
