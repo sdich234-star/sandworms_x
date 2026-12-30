@@ -60,6 +60,8 @@ implements GeoEntity {
     private int stage = 0;
     private AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache((GeoAnimatable)this);
     private UUID ownerEntityUUID;
+    private transient WormChainEntity cachedOwner;
+    private int ownerLookupCooldown = 0;
     private int discardTimer = 0;
     private DamageSource dmgSource = new DamageSource((Holder)this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypesRegistry.WORM));
 
@@ -81,10 +83,9 @@ implements GeoEntity {
             } else {
                 this.discardTimer = 0;
             }
-            List collidingEntities = this.level().getEntities((Entity)this, this.getBoundingBox());
+            List<LivingEntity> collidingEntities = this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox());
             for (int i = 0; i < collidingEntities.size(); ++i) {
-                if (!(collidingEntities.get(i) instanceof LivingEntity)) continue;
-                LivingEntity target = (LivingEntity)collidingEntities.get(i);
+                LivingEntity target = collidingEntities.get(i);
                 if (target.hurtTime != 0) continue;
                 Vec3 vec3 = target.position().subtract(this.position()).normalize();
                 target.hurt(this.dmgSource, (float)this.getDamage());
@@ -133,11 +134,27 @@ implements GeoEntity {
 
     public void setOwnerEntityUUID(UUID uuid) {
         this.ownerEntityUUID = uuid;
+        this.cachedOwner = null;
+        this.ownerLookupCooldown = 0;
     }
 
     public WormChainEntity getOwner() {
-        List<WormChainEntity> nearbyChainEntities = this.level().getEntitiesOfClass(WormChainEntity.class, new AABB(this.position().add(200.0, 200.0, 200.0), this.position().add(-200.0, -200.0, -200.0)));
-        return nearbyChainEntities.stream().filter(obj -> obj.getStringUUID().equals(this.ownerEntityUUID.toString())).findFirst().orElse(null);
+        if (this.cachedOwner != null && !this.cachedOwner.isRemoved()) {
+            return this.cachedOwner;
+        }
+        if (this.ownerEntityUUID == null) {
+            return null;
+        }
+        if (this.ownerLookupCooldown > 0) {
+            --this.ownerLookupCooldown;
+            return null;
+        }
+        this.ownerLookupCooldown = 20;
+        AABB searchBounds = new AABB(this.position().add(200.0, 200.0, 200.0), this.position().add(-200.0, -200.0, -200.0));
+        this.cachedOwner = this.level().getEntitiesOfClass(WormChainEntity.class, searchBounds).stream()
+            .filter(entity -> entity.getUUID().equals(this.ownerEntityUUID))
+            .findFirst().orElse(null);
+        return this.cachedOwner;
     }
 
     public boolean shouldRenderAtSqrDistance(double pDistance) {
