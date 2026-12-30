@@ -39,10 +39,10 @@ extends Entity {
     }
 
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(LENGTH, (Object)Float.valueOf(10.0f));
-        builder.define(VISUAL_SCALE, (Object)new Vec3(1.0, 1.0, 1.0).toVector3f());
-        builder.define(DIR_VEC, (Object)new Vec3(0.0, 2.0, 0.0).toVector3f());
-        builder.define(UP_VEC, (Object)new Vec3(0.0, 1.0, 0.0).toVector3f());
+        builder.define(LENGTH, Float.valueOf(10.0f));
+        builder.define(VISUAL_SCALE, new Vec3(1.0, 1.0, 1.0).toVector3f());
+        builder.define(DIR_VEC, new Vec3(0.0, 2.0, 0.0).toVector3f());
+        builder.define(UP_VEC, new Vec3(0.0, 1.0, 0.0).toVector3f());
     }
 
     public void tick() {
@@ -54,7 +54,7 @@ extends Entity {
     }
 
     public void setLength(float length) {
-        this.entityData.set(LENGTH, (Object)Float.valueOf(length));
+        this.entityData.set(LENGTH, Float.valueOf(length));
     }
 
     public Vec3 getVisualScale() {
@@ -62,7 +62,7 @@ extends Entity {
     }
 
     public void setVisualScale(Vec3 scaleVec) {
-        this.entityData.set(VISUAL_SCALE, (Object)scaleVec.toVector3f());
+        this.entityData.set(VISUAL_SCALE, scaleVec.toVector3f());
     }
 
     public Vec3 getDirectionVector() {
@@ -70,7 +70,7 @@ extends Entity {
     }
 
     public void setDirectionVector(Vec3 dirVec) {
-        this.entityData.set(DIR_VEC, (Object)dirVec.normalize().toVector3f());
+        this.entityData.set(DIR_VEC, dirVec.normalize().toVector3f());
     }
 
     public Vec3 getUpVector() {
@@ -78,13 +78,13 @@ extends Entity {
     }
 
     public void setUpVector(Vec3 upVec) {
-        this.entityData.set(UP_VEC, (Object)upVec.normalize().toVector3f());
+        this.entityData.set(UP_VEC, upVec.normalize().toVector3f());
     }
 
     protected void readAdditionalSaveData(CompoundTag pCompound) {
-        this.entityData.set(LENGTH, (Object)Float.valueOf(pCompound.getFloat("segment_length")));
-        this.entityData.set(DIR_VEC, (Object)new Vector3f(pCompound.getFloat("dir_vec_x"), pCompound.getFloat("dir_vec_y"), pCompound.getFloat("dir_vec_z")));
-        this.entityData.set(VISUAL_SCALE, (Object)new Vector3f(pCompound.getFloat("scale_vec_x"), pCompound.getFloat("scale_vec_y"), pCompound.getFloat("scale_vec_z")));
+        this.entityData.set(LENGTH, Float.valueOf(pCompound.getFloat("segment_length")));
+        this.entityData.set(DIR_VEC, new Vector3f(pCompound.getFloat("dir_vec_x"), pCompound.getFloat("dir_vec_y"), pCompound.getFloat("dir_vec_z")));
+        this.entityData.set(VISUAL_SCALE, new Vector3f(pCompound.getFloat("scale_vec_x"), pCompound.getFloat("scale_vec_y"), pCompound.getFloat("scale_vec_z")));
     }
 
     protected void addAdditionalSaveData(CompoundTag pCompound) {
