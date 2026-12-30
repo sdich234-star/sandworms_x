@@ -31,7 +31,7 @@ extends GeoBlockRenderer<ThumperBlockEntity> {
     }
 
     public RenderType getRenderType(ThumperBlockEntity animatable, ResourceLocation texture, @Nullable MultiBufferSource bufferSource, float partialTick) {
-        return RenderType.entityTranslucent((ResourceLocation)this.getTextureLocation((GeoAnimatable)animatable));
+        return RenderType.entityTranslucent((ResourceLocation)this.getTextureLocation(animatable));
     }
 }
 
