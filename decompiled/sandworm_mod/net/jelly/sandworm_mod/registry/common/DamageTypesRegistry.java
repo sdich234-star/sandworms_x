@@ -24,7 +24,7 @@ public class DamageTypesRegistry {
     }
 
     public static void bootstrap(BootstrapContext<DamageType> context) {
-        context.register(WORM, (Object)new DamageType("worm", 0.1f));
+        context.register(WORM, new DamageType("worm", 0.1f));
     }
 }
 
