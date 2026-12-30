@@ -56,7 +56,7 @@ public class WarningSpawnHelper {
         ws.setWS(wormsign);
         ws.setSignTimer();
         List<ServerPlayer> nearbyPlayers = player.level().getNearbyPlayers(TargetingConditions.forNonCombat(), null, new AABB(player.position().add(200.0, 500.0, 200.0), player.position().subtract(200.0, 500.0, 200.0)));
-        nearbyPlayers.forEach(p -> PacketDistributor.sendToPlayer((ServerPlayer)((ServerPlayer)p), (CustomPacketPayload)new ScreenshakePayload(b -> b.setDuration(410).setEasing(Easing.SINE_IN_OUT).setStrength((float)strength).placedAt(p.position(), Float.MAX_VALUE, Easing.LINEAR)), (CustomPacketPayload[])new CustomPacketPayload[0]));
+        nearbyPlayers.forEach(p -> PacketDistributor.sendToPlayer(p, (CustomPacketPayload)new ScreenshakePayload(b -> b.setDuration(410).setEasing(Easing.SINE_IN_OUT).setStrength((float)strength).placedAt(p.position(), Float.MAX_VALUE, Easing.LINEAR)), (CustomPacketPayload[])new CustomPacketPayload[0]));
     }
 
     public static void thumperWarning(Level level, Vec3 pos) {
@@ -95,7 +95,9 @@ public class WarningSpawnHelper {
         sandWorm.setAggroTargetEntity((LivingEntity)player);
         player.level().addFreshEntity((Entity)sandWorm);
         sandWorm.playSound((SoundEvent)ModSounds.WORM_SPAWN.get(), 100.0f, 1.0f);
-        ((AdvancementTrigger)((Object)AdvancementTriggerRegistry.SHAI_HULUD.get())).trigger((ServerPlayer)player);
+        if (player instanceof ServerPlayer serverPlayer) {
+            AdvancementTriggerRegistry.SHAI_HULUD.get().trigger(serverPlayer);
+        }
     }
 
     public static WormChainEntity spawnWormThumper(Level level, BlockPos bPos) {
