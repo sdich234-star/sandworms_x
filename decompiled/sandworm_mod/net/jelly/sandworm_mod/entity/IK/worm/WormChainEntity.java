@@ -191,7 +191,7 @@ extends KinematicChainEntity {
     }
 
     private void VFXSFXBehavior() {
-        List<Player> players = this.level().players();
+        List<? extends Player> players = this.level().players();
         if (this.level().collidesWithSuffocatingBlock(null, this.head.getBoundingBox())) {
             float intensity;
             for (int i = 0; i < players.size(); ++i) {
@@ -500,7 +500,7 @@ extends KinematicChainEntity {
         breachEvent.start(this.level());
         breachEvent.setDirty();
         WorldEventHandler.addWorldEvent((Level)this.level(), (WorldEventInstance)breachEvent);
-        List<Player> players = this.level().players();
+        List<? extends Player> players = this.level().players();
         players.forEach(player -> {
             float dist = player.distanceTo((Entity)this.head);
             if (dist <= 100.0f && player instanceof ServerPlayer serverPlayer) {
