@@ -55,9 +55,9 @@ implements IBrewingRecipe {
         }
         ItemStack result = input.copy();
         PotionContents newContents = new PotionContents(Optional.empty(), contents.customColor(), newEffects);
-        result.set(DataComponents.POTION_CONTENTS, (Object)newContents);
+        result.set(DataComponents.POTION_CONTENTS, newContents);
         CustomData.update((DataComponentType)DataComponents.CUSTOM_DATA, (ItemStack)result, tag -> tag.putBoolean("duneElixir", true));
-        result.set(DataComponents.CUSTOM_NAME, (Object)result.getHoverName().copy().withStyle(style -> style.withItalic(Boolean.valueOf(false)).withColor(ChatFormatting.YELLOW)));
+        result.set(DataComponents.CUSTOM_NAME, result.getHoverName().copy().withStyle(style -> style.withItalic(Boolean.valueOf(false)).withColor(ChatFormatting.YELLOW)));
         return result;
     }
 }
