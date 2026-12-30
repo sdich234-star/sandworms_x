@@ -199,7 +199,8 @@ extends KinematicChainEntity {
                 float dist = thisPlayer.distanceTo((Entity)this.head);
                 if (!(dist <= 100.0f)) continue;
                 intensity = (float)Math.pow(1.0 + Math.pow(1.1f, dist - 17.5f), -1.0) + 0.2f;
-                PacketDistributor.sendToPlayer((ServerPlayer)((ServerPlayer)thisPlayer), (CustomPacketPayload)new ScreenshakePayload(b -> b.setDuration(20).placedAt(this.head.position(), 200.0f).setEasing(Easing.CUBIC_OUT).setStrength(0.65f * intensity, 0.0f)), (CustomPacketPayload[])new CustomPacketPayload[0]);
+                final float shakeIntensity = intensity;
+                PacketDistributor.sendToPlayer((ServerPlayer)((ServerPlayer)thisPlayer), (CustomPacketPayload)new ScreenshakePayload(b -> b.setDuration(20).placedAt(this.head.position(), 200.0f).setEasing(Easing.CUBIC_OUT).setStrength(0.65f * shakeIntensity, 0.0f)), (CustomPacketPayload[])new CustomPacketPayload[0]);
             }
             Vec3 targetedObjectPos = this.getTargetedObjectPos();
             if (targetedObjectPos != null) {
