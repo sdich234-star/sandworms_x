@@ -330,12 +330,12 @@ extends KinematicChainEntity {
         double deltaX;
         Vec3 headPos = ((ChainSegment)((Object)this.segments.get(this.segmentCount - 1))).position();
         List<LivingEntity> nearbyEntities = this.level().getEntitiesOfClass(LivingEntity.class, new AABB(headPos.x + 150.0, headPos.y + 150.0, headPos.z + 150.0, headPos.x - 150.0, headPos.y - 150.0, headPos.z - 150.0));
-        List<ServerPlayer> nearbyPlayers = this.level().getNearbyPlayers(TargetingConditions.forNonCombat(), null, new AABB(headPos.x + 150.0, headPos.y + 150.0, headPos.z + 150.0, headPos.x - 150.0, headPos.y - 150.0, headPos.z - 150.0));
+        List<Player> nearbyPlayers = this.level().getNearbyPlayers(TargetingConditions.forNonCombat(), null, new AABB(headPos.x + 150.0, headPos.y + 150.0, headPos.z + 150.0, headPos.x - 150.0, headPos.y - 150.0, headPos.z - 150.0));
         LivingEntity closestEntity = null;
         double closestDistanceSq = Double.MAX_VALUE;
         LivingEntity farthestTooCloseEntity = null;
         double fartestTooCloseDistanceSq = 0.0;
-        for (ServerPlayer entity : nearbyPlayers) {
+        for (Player entity : nearbyPlayers) {
             if (!BiomeHelper.isDesertBiome((Entity)entity) || this.level().getBrightness(LightLayer.SKY, entity.blockPosition()) <= 0 || entity.isSpectator() || entity.isCreative()) continue;
             deltaX = entity.getX() - headPos.x;
             deltaZ = entity.getZ() - headPos.z;
