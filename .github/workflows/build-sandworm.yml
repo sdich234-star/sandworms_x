@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/worm-size-3x-build
+      - feature/worm-size3x-performance-fix
   workflow_dispatch:
 
 permissions:
