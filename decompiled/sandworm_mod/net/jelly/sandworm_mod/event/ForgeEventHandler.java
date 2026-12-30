@@ -58,7 +58,7 @@ public class ForgeEventHandler {
             return;
         }
         Vec3 pos = event.getExplosion().center();
-        List hitHeads = event.getLevel().getEntitiesOfClass(WormHeadSegment.class, new AABB(pos.x + 5.0, pos.y + 5.0, pos.z + 5.0, pos.x - 5.0, pos.y - 5.0, pos.z - 5.0));
+        List<WormHeadSegment> hitHeads = event.getLevel().getEntitiesOfClass(WormHeadSegment.class, new AABB(pos.x + 5.0, pos.y + 5.0, pos.z + 5.0, pos.x - 5.0, pos.y - 5.0, pos.z - 5.0));
         if (!hitHeads.isEmpty()) {
             hitHeads.forEach(head -> {
                 LivingEntity sourcePlayer;
