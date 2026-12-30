@@ -44,7 +44,7 @@ extends GeoEntityRenderer<WormSegment> {
         poseStack.translate(0.0, scaleVec.y / 2.0, 0.0);
         poseStack.mulPose(matrix);
         poseStack.scale((float)scaleVec.x, (float)scaleVec.y, (float)scaleVec.z);
-        super.render((Entity)entity, entityYaw, partialTick, poseStack, bufferSource, 0xF00000);
+        super.render(entity, entityYaw, partialTick, poseStack, bufferSource, 0xF00000);
         poseStack.popPose();
     }
 
