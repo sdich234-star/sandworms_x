@@ -66,8 +66,12 @@ public class WarningSpawnHelper {
     public static void thumperWarning(Level level, Vec3 pos) {
         double strength = 0.6;
         level.playSeededSound(null, pos.x, pos.y, pos.z, (SoundEvent)ModSounds.WORM_WARNING_2.get(), SoundSource.MASTER, 12.5f, 1.0f, 0L);
-        List<ServerPlayer> nearbyPlayers = level.getNearbyPlayers(TargetingConditions.forNonCombat(), null, new AABB(pos.add(200.0, 500.0, 200.0), pos.subtract(200.0, 500.0, 200.0)));
-        nearbyPlayers.forEach(p -> PacketDistributor.sendToPlayer((ServerPlayer)((ServerPlayer)p), (CustomPacketPayload)new ScreenshakePayload(b -> b.setDuration(410).setEasing(Easing.SINE_IN_OUT).setStrength((float)strength).placedAt(p.position(), Float.MAX_VALUE, Easing.LINEAR)), (CustomPacketPayload[])new CustomPacketPayload[0]));
+        List<Player> nearbyPlayers = level.getNearbyPlayers(TargetingConditions.forNonCombat(), null, new AABB(pos.add(200.0, 500.0, 200.0), pos.subtract(200.0, 500.0, 200.0)));
+        nearbyPlayers.forEach(p -> {
+            if (p instanceof ServerPlayer serverPlayer) {
+                PacketDistributor.sendToPlayer(serverPlayer, (CustomPacketPayload)new ScreenshakePayload(b -> b.setDuration(410).setEasing(Easing.SINE_IN_OUT).setStrength((float)strength).placedAt(p.position(), Float.MAX_VALUE, Easing.LINEAR)), (CustomPacketPayload[])new CustomPacketPayload[0]);
+            }
+        });
     }
 
     private static Vec3 spawnPosOffset() {
