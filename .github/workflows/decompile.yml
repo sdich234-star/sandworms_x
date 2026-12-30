@@ -3,8 +3,6 @@ on:
   push:
     branches:
       - work/decompile-sandworm
-    paths:
-      - '.github/workflows/decompile.yml'
   workflow_dispatch:
 permissions:
   contents: write
