@@ -55,8 +55,12 @@ public class WarningSpawnHelper {
         ws.setStage(stage);
         ws.setWS(wormsign);
         ws.setSignTimer();
-        List<ServerPlayer> nearbyPlayers = player.level().getNearbyPlayers(TargetingConditions.forNonCombat(), null, new AABB(player.position().add(200.0, 500.0, 200.0), player.position().subtract(200.0, 500.0, 200.0)));
-        nearbyPlayers.forEach(p -> PacketDistributor.sendToPlayer(p, (CustomPacketPayload)new ScreenshakePayload(b -> b.setDuration(410).setEasing(Easing.SINE_IN_OUT).setStrength((float)strength).placedAt(p.position(), Float.MAX_VALUE, Easing.LINEAR)), (CustomPacketPayload[])new CustomPacketPayload[0]));
+        List<Player> nearbyPlayers = player.level().getNearbyPlayers(TargetingConditions.forNonCombat(), null, new AABB(player.position().add(200.0, 500.0, 200.0), player.position().subtract(200.0, 500.0, 200.0)));
+        nearbyPlayers.forEach(p -> {
+            if (p instanceof ServerPlayer serverPlayer) {
+                PacketDistributor.sendToPlayer(serverPlayer, (CustomPacketPayload)new ScreenshakePayload(b -> b.setDuration(410).setEasing(Easing.SINE_IN_OUT).setStrength((float)strength).placedAt(p.position(), Float.MAX_VALUE, Easing.LINEAR)), (CustomPacketPayload[])new CustomPacketPayload[0]);
+            }
+        });
     }
 
     public static void thumperWarning(Level level, Vec3 pos) {
