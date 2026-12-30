@@ -107,17 +107,19 @@ extends KinematicChainEntity {
         super(pEntityType, pLevel);
     }
 
+    private static final float SIZE_MULTIPLIER = 3.0f;
+
     private void initWorm() {
         if (this.segmentCount == 0) {
             Vec3 targetedObjectPos;
             int i;
             for (i = 0; i < 10; ++i) {
-                this.addWormSegment(1.75f, new Vec3(1.0, 0.0, 0.0), new Vec3(7.5 * (double)((float)(i + 2) / 11.0f), 7.5 * (double)((float)(i + 2) / 11.0f), 5.0));
+                this.addWormSegment(1.75f * SIZE_MULTIPLIER, new Vec3(1.0, 0.0, 0.0), new Vec3(7.5 * (double)((float)(i + 2) / 11.0f) * SIZE_MULTIPLIER, 7.5 * (double)((float)(i + 2) / 11.0f) * SIZE_MULTIPLIER, 5.0 * SIZE_MULTIPLIER));
             }
             for (i = 0; i < 80; ++i) {
-                this.addWormSegment(1.75f, new Vec3(1.0, 0.0, 0.0), new Vec3(7.5, 7.5, 5.0));
+                this.addWormSegment(1.75f * SIZE_MULTIPLIER, new Vec3(1.0, 0.0, 0.0), new Vec3(7.5 * SIZE_MULTIPLIER, 7.5 * SIZE_MULTIPLIER, 5.0 * SIZE_MULTIPLIER));
             }
-            this.addHeadSegment(1.75f, new Vec3(1.0, 0.0, 0.0), new Vec3(7.5, 7.5, 5.0));
+            this.addHeadSegment(1.75f * SIZE_MULTIPLIER, new Vec3(1.0, 0.0, 0.0), new Vec3(7.5 * SIZE_MULTIPLIER, 7.5 * SIZE_MULTIPLIER, 5.0 * SIZE_MULTIPLIER));
             if (this.aggroTargetEntity == null && this.thumperTarget == null) {
                 this.retarget(30.0f);
             }
