@@ -55,7 +55,7 @@ public class WarningSpawnHelper {
         ws.setStage(stage);
         ws.setWS(wormsign);
         ws.setSignTimer();
-        List nearbyPlayers = player.level().getNearbyPlayers(TargetingConditions.forNonCombat(), null, new AABB(player.position().add(200.0, 500.0, 200.0), player.position().subtract(200.0, 500.0, 200.0)));
+        List<ServerPlayer> nearbyPlayers = player.level().getNearbyPlayers(TargetingConditions.forNonCombat(), null, new AABB(player.position().add(200.0, 500.0, 200.0), player.position().subtract(200.0, 500.0, 200.0)));
         nearbyPlayers.forEach(p -> PacketDistributor.sendToPlayer((ServerPlayer)((ServerPlayer)p), (CustomPacketPayload)new ScreenshakePayload(b -> b.setDuration(410).setEasing(Easing.SINE_IN_OUT).setStrength((float)strength).placedAt(p.position(), Float.MAX_VALUE, Easing.LINEAR)), (CustomPacketPayload[])new CustomPacketPayload[0]));
     }
 
@@ -87,10 +87,10 @@ public class WarningSpawnHelper {
         WormChainEntity sandWorm = new WormChainEntity((EntityType)ModEntities.WORM_CHAIN.get(), player.level());
         Vec3 sandWormSpawnPos = player.position().add(WarningSpawnHelper.spawnPosOffset());
         int spawnChecks = 0;
-        while (!BiomeHelper.isDesertBiome(player.getServer().getLevel(player.level().dimension()), new BlockPos((int)sandWormSpawnPos.x, (int)sandWormSpawnPos.y, (int)sandWormSpawnPos.z))) {
+        while (!BiomeHelper.isDesertBiome(player.getServer().getLevel(player.level().dimension()), new BlockPos((int)sandWormSpawnPos.x, (int)sandWormSpawnPos.y, (int)sandWormSpawnPos.z)) && spawnChecks++ < 100) {
             sandWormSpawnPos = player.position().add(WarningSpawnHelper.spawnPosOffset());
-            if (++spawnChecks <= 100) continue;
         }
+        if (!BiomeHelper.isDesertBiome(player.getServer().getLevel(player.level().dimension()), BlockPos.containing(sandWormSpawnPos))) return;
         sandWorm.moveTo(sandWormSpawnPos);
         sandWorm.setAggroTargetEntity((LivingEntity)player);
         player.level().addFreshEntity((Entity)sandWorm);
@@ -106,10 +106,10 @@ public class WarningSpawnHelper {
         WormChainEntity sandWorm = new WormChainEntity((EntityType)ModEntities.WORM_CHAIN.get(), level);
         Vec3 sandWormSpawnPos = pos.add(WarningSpawnHelper.spawnPosOffset());
         int spawnChecks = 0;
-        while (!BiomeHelper.isDesertBiome(level.getServer().getLevel(level.dimension()), new BlockPos((int)sandWormSpawnPos.x, (int)sandWormSpawnPos.y, (int)sandWormSpawnPos.z))) {
+        while (!BiomeHelper.isDesertBiome(level.getServer().getLevel(level.dimension()), BlockPos.containing(sandWormSpawnPos)) && spawnChecks++ < 100) {
             sandWormSpawnPos = pos.add(WarningSpawnHelper.spawnPosOffset());
-            if (++spawnChecks <= 100) continue;
         }
+        if (!BiomeHelper.isDesertBiome(level.getServer().getLevel(level.dimension()), BlockPos.containing(sandWormSpawnPos))) return null;
         sandWorm.moveTo(sandWormSpawnPos);
         sandWorm.thumperTarget = pos;
         level.addFreshEntity((Entity)sandWorm);
