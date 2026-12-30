@@ -44,7 +44,7 @@ extends Entity {
         if (!this.level().isClientSide()) {
             int i;
             if (this.segmentCount != 0 && this.segments.isEmpty()) {
-                List nearbyChainSegs = this.level().getEntitiesOfClass(ChainSegment.class, new AABB(this.position().add(100.0, 100.0, 100.0), this.position().add(-100.0, -100.0, -100.0)));
+                List<ChainSegment> nearbyChainSegs = this.level().getEntitiesOfClass(ChainSegment.class, new AABB(this.position().add(100.0, 100.0, 100.0), this.position().add(-100.0, -100.0, -100.0)));
                 for (i = 0; i < this.segmentCount; ++i) {
                     UUID thisUUID = this.segmentsUUIDs.get(i);
                     this.segments.add(nearbyChainSegs.stream().filter(obj -> obj.getStringUUID().equals(thisUUID.toString())).findFirst().orElse(null));
