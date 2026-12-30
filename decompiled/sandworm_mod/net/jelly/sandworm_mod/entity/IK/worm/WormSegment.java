@@ -136,7 +136,7 @@ implements GeoEntity {
     }
 
     public WormChainEntity getOwner() {
-        List nearbyChainEntities = this.level().getEntitiesOfClass(WormChainEntity.class, new AABB(this.position().add(200.0, 200.0, 200.0), this.position().add(-200.0, -200.0, -200.0)));
+        List<WormChainEntity> nearbyChainEntities = this.level().getEntitiesOfClass(WormChainEntity.class, new AABB(this.position().add(200.0, 200.0, 200.0), this.position().add(-200.0, -200.0, -200.0)));
         return nearbyChainEntities.stream().filter(obj -> obj.getStringUUID().equals(this.ownerEntityUUID.toString())).findFirst().orElse(null);
     }
 
