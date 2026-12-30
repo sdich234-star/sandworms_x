@@ -192,7 +192,7 @@ extends KinematicChainEntity {
 
     private void VFXSFXBehavior() {
         List<? extends Player> players = this.level().players();
-        if (this.level().collidesWithSuffocatingBlock(null, this.head.getBoundingBox())) {
+        if (this.headIntersectsSuffocatingBlocks()) {
             float intensity;
             for (int i = 0; i < players.size(); ++i) {
                 Player thisPlayer = (Player)players.get(i);
@@ -235,6 +235,15 @@ extends KinematicChainEntity {
         }
     }
 
+    private boolean headIntersectsSuffocatingBlocks() {
+        double halfWidth = 3.75;
+        AABB originalSizeBounds = new AABB(
+            this.head.getX() - halfWidth, this.head.getY(), this.head.getZ() - halfWidth,
+            this.head.getX() + halfWidth, this.head.getY() + 7.5, this.head.getZ() + halfWidth
+        );
+        return this.level().collidesWithSuffocatingBlock(null, originalSizeBounds);
+    }
+
     private void wormAIBehavior() {
         if (this.thumperTarget == null && (this.aggroTargetEntity == null || this.aggroTargetEntity.isRemoved() || this.aggroTargetEntity.isDeadOrDying() || !BiomeHelper.isDesertBiome((Entity)this.aggroTargetEntity))) {
             this.retarget(30.0f);
@@ -265,12 +274,12 @@ extends KinematicChainEntity {
             Vec3 moveTowardVec = this.goal.subtract(this.head.position()).normalize();
             if (this.stage == 0) {
                 this.applyAcceleration(moveTowardVec.scale(0.1 * (double)SPEED_SCALE));
-                if (moveTowardVec.dot(this.head.getDirectionVector()) < 0.25 || !this.level().collidesWithSuffocatingBlock(null, this.head.getBoundingBox())) {
+                if (moveTowardVec.dot(this.head.getDirectionVector()) < 0.25 || !this.headIntersectsSuffocatingBlocks()) {
                     this.stage = 1;
                 }
             }
             if (this.stage == 1) {
-                if (!this.level().collidesWithSuffocatingBlock(null, this.head.getBoundingBox())) {
+                if (!this.headIntersectsSuffocatingBlocks()) {
                     if (targetedObjectPos.y - this.head.position().y > 30.0) {
                         this.retarget(30.0f);
                     }
